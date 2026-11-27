@@ -7,15 +7,33 @@
 </head>
 <body>
 
-    <div class="card">
-        <h2>1. Generador de Hash (Base)</h2>
-        <p>Introduce una contraseña para calcular su hash SHA-256 sin protecciones adicionales.</p>
-        
-        <input type="text" id="passwordInput" placeholder="Prueba con 'passw0rd123', un PIN como '4829' o una propia..." oninput="updateHash()">
-        
-        <div class="hash-box">
-            <strong>Hash guardado en la BD (SHA-256):</strong><br><br>
-            <span id="hashOutput">Esperando entrada...</span>
+    <div class="card-layout">
+        <div class="card input-main">
+            <h2>1. Generador de Hash (Base)</h2>
+            <p>Introduce una contraseña para calcular su hash SHA-256 sin protecciones adicionales.</p>
+            
+            <input type="text" id="passwordInput" placeholder="Prueba con 'passw0rd123', un PIN como '4829' o una propia..." oninput="updateHash()">
+            
+            <div class="box" id="hashBox">
+                <strong>Hash guardado en la BD (SHA-256):</strong><br><br>
+                <span id="hashOutput">Esperando entrada...</span>
+            </div>
+            <div class="box">
+                <strong>Salt guardado en la BD</strong><br><br>
+                <span id="saltOutput">Ninguno</span>
+            </div>
+        </div>
+        <div class="card input-options">
+            <h3>Medidas de seguridad extra</h3>
+            <div class="checkbox-group">
+                <div>
+                    <label>
+                        <input type="checkbox" id="chkSalt" onchange="toggleSalt()">
+                        <strong>Añadir Salt</strong>
+                    </label>
+                    <p class="hint">Añade una medida de seguridad extra conocida como Salt</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -39,7 +57,7 @@
                         <input type="checkbox" id="chkDictionary" checked onchange="updateButtonState()">
                         <strong>Diccionario interno</strong>
                     </label>
-                    <div class="hint">Prueba contraseñas comunes filtradas.</div>
+                    <p class="hint">Prueba contraseñas comunes filtradas.</p>
                 </div>
 
                 <div>
@@ -47,7 +65,7 @@
                         <input type="checkbox" id="chkBruteForce" onchange="updateButtonState()">
                         <strong>Fuerza bruta (Backtracking)</strong>
                     </label>
-                    <div class="hint">Prueba PINs numéricos (1 a 4 dígitos).</div>
+                    <p class="hint">Prueba PINs numéricos (1 a 4 dígitos).</p>
                 </div>
             </div>
         </div>

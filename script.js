@@ -1,4 +1,5 @@
 let currentHash = "";
+let currentSalt = "";
 
 // Pequeño diccionario de contraseñas comunes para la demo
 const dictionary = [
@@ -29,6 +30,7 @@ async function updateHash() {
     const input = document.getElementById('passwordInput').value;
     const outputElement = document.getElementById('hashOutput');
     const resultBox = document.getElementById('attackResult');
+    const chkSalt = document.getElementById("chkSalt").checked;
     
     // Ocultamos el resultado del ataque anterior al cambiar la contraseña
     resultBox.style.display = 'none';
@@ -38,9 +40,35 @@ async function updateHash() {
         outputElement.innerText = 'Esperando entrada...';
         return;
     }
-
-    currentHash = await sha256(input);
+    if(chkSalt){
+        currentHash = await sha256(input + currentSalt);
+    }
+    else{
+        currentHash = await sha256(input);
+    }
     outputElement.innerText = currentHash;
+}
+
+//Genera de forma aleatoria un nuevo salt
+async function toggleSalt(){
+    const salt = document.getElementById("saltOutput");
+    const chkSalt = document.getElementById("chkSalt").checked;
+    const hashBox = document.getElementById("hashBox");
+
+    hashBox.classList.toggle("salted", chkSalt);
+
+    if(chkSalt){
+        const array = new Uint8Array(16);
+        const arrayRandom = crypto.getRandomValues(array);
+        const arraySalted = Array.from(new Uint8Array(arrayRandom));
+        currentSalt = arraySalted.map(b => b.toString(16).padStart(2, '0')).join('');
+        salt.innerText = currentSalt;
+    }
+    else{
+        currentSalt ="";
+        salt.innerText="Ninguno";
+    }
+    updateHash();
 }
 
 // Ataque de fuerza bruta usando Backtracking recursivo
@@ -84,6 +112,7 @@ async function crackPassword() {
     const input = document.getElementById('passwordInput').value;
     const useDict = document.getElementById('chkDictionary').checked;
     const useBrute = document.getElementById('chkBruteForce').checked;
+    const useSalt = document.getElementById("chkSalt").checked;
 
     if (!currentHash) {
         alert("Primero escribe una contraseña arriba.");
@@ -144,16 +173,24 @@ async function crackPassword() {
     } else if (input.length < 8) {
         resultBox.className = 'result-box warning';
         resultBox.innerHTML = `
-            <strong>No se pudo romper con los métodos activos, pero sigue siendo débil.</strong><br>
+            <strong>No se pudo romper con los métodos activos, pero sigue siendo demasiado débil.</strong><br>
             Se realizaron <strong>${totalAttempts}</strong> intentos en <strong>${timeTaken} ms</strong>.<br>
             <em>Aviso: Tiene menos de 8 caracteres.</em>
         `;
-    } else {
-        resultBox.className = 'result-box success';
+    } else if(useSalt){
+        resultBox.className = 'result-box warning';
+        resultBox.innerHTML = `
+            <strong>Ataque fallido (Protegida por Salt).</strong><br>
+        Se realizaron <strong>${totalAttempts}</strong> intentos en <strong>${timeTaken} ms</strong> sin éxito.<br>
+        <em>¿Por qué ha resistido? El Salt aleatorio ha cambiado por completo el hash, inutilizando los diccionarios precomputados.
+        Sin embargo, el Salt no es secreto: si un atacante roba la base de datos, podría leerlo y probar contraseñas en tiempo real a toda velocidad.</em>
+        `;
+    } else{ 
+        resultBox.className = 'result-box warning';
         resultBox.innerHTML = `
             <strong>Ataque fallido (Contraseña resistente).</strong><br>
             Se realizaron <strong>${totalAttempts}</strong> intentos en <strong>${timeTaken} ms</strong> sin éxito.<br>
             <em>Nota: Sin Salt ni hashing iterativo, sigue siendo vulnerable a ataques offline masivos con GPUs.</em>
         `;
-    }
+    } 
 }
