@@ -10,7 +10,7 @@
     <div class="card-layout">
         <div class="card input-main">
             <h2>1. Generador de Hash (Base)</h2>
-            <p>Introduce una contraseña para calcular su hash SHA-256 sin protecciones adicionales.</p>
+            <p>Introduce una contraseña para calcular su hash SHA-256.</p>
             
             <input type="text" id="passwordInput" placeholder="Prueba con 'passw0rd123', un PIN como '4829' o una propia..." oninput="updateHash()">
             
@@ -74,12 +74,12 @@
                         <input type="checkbox" id="chkBruteForce" onchange="updateButtonState()">
                         <strong>Fuerza bruta (Backtracking)</strong>
                     </label>
-                    <p class="hint">Prueba PINs numéricos (1 a 4 dígitos).</p>
+                    <p class="hint">Prueba PINs alfanumericos (de 1 a 6 caracteres).</p>
                 </div>
             </div>
         </div>
     </div>
-
+    <script src="dictionary.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
