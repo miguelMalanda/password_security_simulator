@@ -16,6 +16,8 @@
             
             <div class="box" id="hashBox">
                 <strong>Hash guardado en la BD (SHA-256):</strong><br><br>
+                <span id="saltBadge" class="badge">+ Salt</span>
+                <span id="iterativeBadge" class="badge">x1000</span>
                 <span id="hashOutput">Esperando entrada...</span>
             </div>
             <div class="box">
@@ -32,6 +34,13 @@
                         <strong>Añadir Salt</strong>
                     </label>
                     <p class="hint">Añade una medida de seguridad extra conocida como Salt</p>
+                </div>
+                <div>
+                    <label>
+                        <input type="checkbox" id="chkIterative" onchange="updateHash()">
+                        <strong>Añadir Hashing iterativo</strong>
+                    </label>
+                    <p class="hint">Añade el uso de Hashing iterativo</p>
                 </div>
             </div>
         </div>
