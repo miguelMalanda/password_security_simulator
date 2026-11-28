@@ -1,10 +1,10 @@
 const dictionary = [
-    // Tus contraseñas base
+    // Base pswrd
     "123456", "password", "12345678", "qwerty", "admin", "12345",
     "passw0rd123", "password12345678", "letmein", "welcome", "oviedo",
     "split", "erasmus", "seguridad", "root", "toor", "abc123", "monkey",
 
-    // Secuencias numéricas y patrones de teclado
+    // alfanumeric combinations
     "1234", "1234567", "123456789", "1234567890", "000000", "111111", "222222", "333333", "444444", "555555",
     "666666", "777777", "888888", "999999", "123123", "123321", "654321", "987654321", "0123456789", "112233",
     "121212", "131313", "101010", "0000", "1111", "2222", "3333", "4444", "5555", "6666",
@@ -14,14 +14,14 @@ const dictionary = [
     "0987654321", "11111111", "00000000", "88888888", "7777777", "696969", "420420", "102030", "147258", "147258369",
     "159753", "789456", "789456123", "321321", "456456", "789789", "123654", "159357", "2580", "0852",
 
-    // Variantes de password / admin / sistema
+    // classic pswrds
     "password1", "password12", "password123", "password1234", "password!", "Password1", "Password123", "p@ssword", "p@ssw0rd", "passw0rd",
     "pass123", "pass1234", "pass", "passwd", "admin123", "admin1234", "admin1", "administrator", "Admin123", "root123",
     "user", "user123", "usuario", "usuario123", "guest", "test", "test123", "prueba", "prueba123", "demo",
     "demo123", "login", "acceso", "clave", "clave123", "contrasena", "contraseña", "contraseña123", "secreto", "secret",
     "secret123", "default", "changeme", "welcome1", "welcome123", "bienvenido", "hola", "hola123", "hola1234", "holamundo",
 
-    // Años y fechas comunes
+    // years and dates
     "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989",
     "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999",
     "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009",
@@ -29,7 +29,7 @@ const dictionary = [
     "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "enero", "febrero",
     "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 
-    // Nombres comunes (ES / EN)
+    // Common names in english and spanish
     "carlos", "carlos123", "david", "david123", "daniel", "daniel123", "alejandro", "javier", "pablo", "sergio",
     "jorge", "alberto", "miguel", "antonio", "jose", "manuel", "francisco", "juan", "pedro", "luis",
     "diego", "adrian", "alvaro", "ruben", "ivan", "oscar", "raul", "fernando", "mario", "victor",
@@ -41,7 +41,7 @@ const dictionary = [
     "nicolas", "mateo", "lucas", "hugo", "martin", "marcos", "gabriel", "samuel", "hector", "roberto",
     "valeria", "daniela", "natalia", "silvia", "noelia", "rocio", "esther", "eva", "julia", "nuria",
 
-    // Nombres comunes (HR)
+    // Common croatian names
     "luka", "luka123", "marko", "marko123", "josip", "filip", "ante", "tomislav", "stjepan", "matej",
     "karlo", "nikola", "petar", "igor", "goran", "damir", "hrvoje", "domagoj", "kresimir", "jakov",
     "matija", "lovro", "bruno", "fran", "boris", "ivan123", "marko1", "luka1", "ante123", "josip123",
@@ -49,7 +49,7 @@ const dictionary = [
     "maja", "martina", "kristina", "marina", "jelena", "sandra", "tamara", "nikolina", "katarina", "antonija",
     "dora", "klara", "tea", "lea", "ines", "tina", "matea", "sanja", "vesna", "gabrijela",
 
-    // Palabras comunes en inglés
+    // common english words
     "iloveyou", "love", "lovely", "sunshine", "princess", "football", "baseball", "basketball", "soccer", "hockey",
     "dragon", "shadow", "master", "superman", "batman", "spiderman", "ironman", "starwars", "matrix", "pokemon",
     "freedom", "whatever", "trustno1", "computer", "internet", "network", "security", "hacker", "coding", "python",
@@ -61,7 +61,7 @@ const dictionary = [
     "angel", "devil", "heaven", "hell", "magic", "power", "energy", "action", "music", "guitar",
     "piano", "movies", "cinema", "camera", "travel", "island", "ocean", "mountain", "forest", "river",
 
-    // Palabras comunes en español
+    // common spanish words
     "tequiero", "teamo", "amor", "amor123", "corazon", "estrella", "princesa", "futbol", "baloncesto", "tenis",
     "madrid", "barcelona", "valencia", "sevilla", "bilbao", "malaga", "zaragoza", "asturias", "gijon", "espana",
     "españa", "realmadrid", "barca", "atletico", "campeon", "campeones", "familia", "amigos", "amigo", "casa",
@@ -73,7 +73,7 @@ const dictionary = [
     "dinero", "banco", "tarjeta", "cuenta", "numero", "nombre", "apellido", "ciudad", "pueblo", "calle",
     "felicidad", "libertad", "suerte", "vida", "mundo", "tiempo", "historia", "musica", "deporte", "salud",
 
-    // Combinaciones típicas con números y símbolos
+    // more classic pswrds
     "qwerty1234", "qwerty12345", "abc1234", "abc12345", "abcd1234", "abcdef", "abcdefg", "abcdefgh", "a1b2c3", "a1b2c3d4",
     "1a2b3c", "1a2b3c4d", "zxc123", "asd123", "qwe123", "qweasd", "qweasdzxc", "123qwe", "123asd", "123zxc",
     "1234qwer", "12345qwert", "qwer1234", "asdf123", "zxcv1234", "pass12345", "admin2024", "admin2025", "admin2026", "root2024",
