@@ -1,7 +1,7 @@
 const dictionary = [
     // Base pswrd
     "123456", "password", "12345678", "qwerty", "admin", "12345",
-    "passw0rd123", "password12345678", "letmein", "welcome", "oviedo",
+    "passw0rd123", "password12345678", "letmein", "welcome", "hello", "hi",
     "split", "erasmus", "seguridad", "root", "toor", "abc123", "monkey",
 
     // alfanumeric combinations
